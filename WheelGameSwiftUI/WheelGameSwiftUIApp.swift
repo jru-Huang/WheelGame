@@ -9,16 +9,10 @@ import SwiftUI
 
 @main
 struct WheelGameSwiftUIApp: App {
-    @State private var modelData = ModelData()
     
     var body: some Scene {
         WindowGroup {
             ContentView()
-//            LandmarkRows(landmark: landmarks[0])
-            
-//            ContentView2()
-//                .environmentObject(modelData)
-//                .environment(modelData) //新版寫法
         }
     }
 }
