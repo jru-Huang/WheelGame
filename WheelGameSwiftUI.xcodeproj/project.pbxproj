@@ -15,6 +15,7 @@
 		7B3381C72E8CC3FC00AB8905 /* WheelBody.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3381C22E8CC3FB00AB8905 /* WheelBody.swift */; };
 		7B3381C82E8CC3FC00AB8905 /* WheelGameSwiftUIApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B3381C32E8CC3FB00AB8905 /* WheelGameSwiftUIApp.swift */; };
 		7B3381CA2E8CC3FC00AB8905 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B3381BF2E8CC3FB00AB8905 /* Assets.xcassets */; };
+		7B61CC732FC59982009F05A9 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 7B61CC712FC59982009F05A9 /* Preview Assets.xcassets */; };
 		7BE0FB502EA1CAF7008C5289 /* AlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BE0FB4F2EA1CAF7008C5289 /* AlertView.swift */; };
 /* End PBXBuildFile section */
 
@@ -27,6 +28,7 @@
 		7B3381C12E8CC3FB00AB8905 /* NoticeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NoticeView.swift; sourceTree = "<group>"; };
 		7B3381C22E8CC3FB00AB8905 /* WheelBody.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelBody.swift; sourceTree = "<group>"; };
 		7B3381C32E8CC3FB00AB8905 /* WheelGameSwiftUIApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelGameSwiftUIApp.swift; sourceTree = "<group>"; };
+		7B61CC712FC59982009F05A9 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		7BAAD70A2E863E1C00B37AA3 /* WheelGameSwiftUI.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = WheelGameSwiftUI.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		7BE0FB4F2EA1CAF7008C5289 /* AlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -54,8 +56,17 @@
 				7B2A81D02E96121A00676061 /* NoticeViewModel.swift */,
 				7B3381C32E8CC3FB00AB8905 /* WheelGameSwiftUIApp.swift */,
 				7B093A8B2E979DAA00C60857 /* WheelModel.swift */,
+				7B61CC722FC59982009F05A9 /* Preview Content */,
 			);
 			path = WheelGameSwiftUI;
+			sourceTree = "<group>";
+		};
+		7B61CC722FC59982009F05A9 /* Preview Content */ = {
+			isa = PBXGroup;
+			children = (
+				7B61CC712FC59982009F05A9 /* Preview Assets.xcassets */,
+			);
+			path = "Preview Content";
 			sourceTree = "<group>";
 		};
 		7BAAD7012E863E1C00B37AA3 = {
@@ -135,6 +146,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7B61CC732FC59982009F05A9 /* Preview Assets.xcassets in Resources */,
 				7B3381CA2E8CC3FC00AB8905 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
