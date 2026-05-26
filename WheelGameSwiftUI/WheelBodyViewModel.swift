@@ -9,8 +9,8 @@ import SwiftUI
 
 class WheelBodyViewModel: ObservableObject {
     
-    @Published var degree: Double = Double.random(in: 0..<360)
-    @Published var selectedPrize: String? = nil   // 🎯 中獎結果
+    @Published var randomStartDegree: Double = 0//Double.random(in: 0..<360)
+//    @Published var selectedPrize: String? = nil   // 🎯 中獎結果
     @Published var showAlert: Bool = false        // 🪄 顯示 Alert 狀態
     
     let wheelModel: WheelModel
@@ -24,15 +24,15 @@ class WheelBodyViewModel: ObservableObject {
         guard targetNumber >= 1, targetNumber <= count else { return }
         let idx = targetNumber - 1
         let anglePer = 2 * CGFloat.pi / CGFloat(count)
-        let baseOffset = CGFloat(wheelModel.spinnerStartAngleOffset) * .pi / 180.0
-        let targetPrizeName = resolvePrizeName(for: targetNumber)
+        let baseOffset = CGFloat(wheelModel.spinnerStartAngleOffset)
+//        let targetPrizeName = wheelModel.prizes[idx]
 
         // sector 在 spinner 圖片座標系 (0 = 右方)
         let startAngle = baseOffset + CGFloat(idx) * anglePer
         let endAngle = startAngle + anglePer
 
         print("🎯 目標數字: \(targetNumber) (index: \(idx))")
-        print("📐 扇形範圍 (radians) start=\(startAngle), end=\(endAngle)")
+//        print("📐 扇形範圍 (radians) start=\(startAngle), end=\(endAngle)")
 
         // 計算要轉多少（弧度）
         let deltaRadians = calculateRotationToTarget(startAngle: startAngle, endAngle: endAngle)
@@ -42,12 +42,12 @@ class WheelBodyViewModel: ObservableObject {
 
         // 用累加方式（從現狀接續轉動）
         withAnimation(.easeInOut(duration: 5)) {
-            degree += deltaDegrees
+            randomStartDegree += deltaDegrees
         }
         
         // 🎬 在動畫結束後觸發 Alert
         DispatchQueue.main.asyncAfter(deadline: .now() + 5) {
-            self.selectedPrize = targetPrizeName
+//            self.selectedPrize = targetPrizeName
             self.showAlert = true
         }
     }
@@ -61,10 +61,10 @@ class WheelBodyViewModel: ObservableObject {
         let randomTargetAngle = safeStart + randomOffset // 這是 wheel 座標系中的目標角度 (radians)
 
         let fullCircle = 2 * CGFloat.pi
-        let pointerAngle = -CGFloat.pi / 2 // 指針固定在頂部
+        let pointerAngle = CGFloat(wheelModel.spinnerStartAngleOffset) // 指針方向：固定 -90°（指針固定在頂部）
 
         // currentWheelRotation 用弧度表示 (角度 -> 弧度)
-        let currentWheelRotation = CGFloat(self.degree) * .pi / 180.0
+        let currentWheelRotation = CGFloat(self.randomStartDegree) * .pi / 180.0
         
         let deltaRaw = pointerAngle - currentWheelRotation - randomTargetAngle
         let desiredBase = normalizeAngle(deltaRaw) // 0..2π 的基礎值
@@ -80,10 +80,10 @@ class WheelBodyViewModel: ObservableObject {
         }
 
         // debug 輸出
-        print("🎲 randomTargetAngle(radians): \(randomTargetAngle)")
-        print("⚙️ currentWheelRotation(radians): \(currentWheelRotation)")
-        print("⚙️ deltaRaw: \(deltaRaw), desiredBase: \(desiredBase), extraRounds: \(extraRounds)")
-        print("✅ 最終 delta (radians): \(delta)")
+//        print("🎲 randomTargetAngle(radians): \(randomTargetAngle)")
+//        print("⚙️ currentWheelRotation(radians): \(currentWheelRotation)")
+//        print("⚙️ deltaRaw: \(deltaRaw), desiredBase: \(desiredBase), extraRounds: \(extraRounds)")
+//        print("✅ 最終 delta (radians): \(delta)")
 
         return delta
     }
@@ -96,10 +96,4 @@ class WheelBodyViewModel: ObservableObject {
         return result
     }
 
-    private func resolvePrizeName(for spinnerNumber: Int) -> String {
-        if let mappedPrize = wheelModel.prizes.first(where: { wheelModel.prizeToSpinnerNumber[$0] == spinnerNumber }) {
-            return mappedPrize
-        }
-        return "\(spinnerNumber)獎"
-    }
 }

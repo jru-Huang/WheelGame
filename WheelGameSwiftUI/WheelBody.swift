@@ -11,16 +11,17 @@ struct WheelBody: View {
     @ObservedObject var viewModel: WheelBodyViewModel
 
     var body: some View {
-        ZStack {
-            Image("Spinner")
-                .resizable()
-                .scaledToFit()
-                .rotationEffect(.degrees(viewModel.degree))
-
-            SpinButtonView(color: viewModel.wheelModel.pointerColor) {
+        Image("Spinner_1")
+            .resizable()
+            .scaledToFill()
+            .rotationEffect(.degrees(viewModel.randomStartDegree))
+            .overlay {
+                SpinButtonView(
+                    color: viewModel.wheelModel.pointerColor,
+                    spinAction: {
                 viewModel.spinToTargetNumber(viewModel.wheelModel.spinTargetNumber)
+                })
             }
-        }
     }
 }
 
@@ -31,45 +32,21 @@ struct SpinButtonView: View {
     var body: some View {
         GeometryReader { geo in
             let size = min(geo.size.width, geo.size.height)
-            let circleSize = size * 0.25
-            let triangleWidth = size * 0.06
-            let triangleHeight = size * 0.27
-            let triangleOffset = -size * 0.22
-            let textSize = circleSize * 0.3
-
+            let pointSize = size * 0.5
             ZStack {
-                Circle()
-                    .fill(color)
-                    .frame(width: circleSize, height: circleSize)
-
-                TrianglePointer()
-                    .fill(color)
-                    .frame(width: triangleWidth, height: triangleHeight)
-                    .offset(y: triangleOffset)
-
-                Text("GO")
-                    .foregroundColor(.white)
-                    .font(.system(size: textSize, weight: .bold))
+                Image("point")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: pointSize, height: pointSize)
+                    // point 圖本身上方有箭頭，稍微往上提一點讓圓心更接近轉盤中心。
+                    .offset(y: -pointSize * 0.06)
             }
             .compositingGroup()
             .shadow(radius: 8)
-            .frame(width: geo.size.width, height: geo.size.height)
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .center)
+            .contentShape(Rectangle())
             .onTapGesture(perform: spinAction)
         }
-    }
-}
-
-struct TrianglePointer: Shape {
-    func path(in rect: CGRect) -> Path {
-        var path = Path()
-
-        let w = rect.width
-        let h = rect.height
-        path.move(to: CGPoint(x: w / 2, y: 0))
-        path.addLine(to: CGPoint(x: 0, y: h))
-        path.addLine(to: CGPoint(x: w, y: h))
-        path.closeSubpath()
-        return path
     }
 }
 

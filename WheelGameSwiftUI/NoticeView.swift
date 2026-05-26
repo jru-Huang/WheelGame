@@ -8,7 +8,6 @@
 import SwiftUI
 
 struct NoticeBgView: View {
-//    @ObservedObject var viewModel: NoticeViewModel
     var noticeTitle: String
     var noticeContent: String
     

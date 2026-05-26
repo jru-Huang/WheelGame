@@ -15,12 +15,10 @@ extension Color {
 
 struct ContentView: View {
     @StateObject private var wheelVM: WheelBodyViewModel
-//    @StateObject private var noticeVM: NoticeViewModel
     
     init() {
         let model = WheelModel.wheelModel
         _wheelVM = StateObject(wrappedValue: WheelBodyViewModel(wheelModel: model))
-//        _noticeVM = StateObject(wrappedValue: NoticeViewModel(model: model))
     }
     
     var body: some View {
@@ -48,26 +46,16 @@ struct ContentView: View {
                         NoticeBgView(noticeTitle: wheelVM.wheelModel.noticeTitle, noticeContent: wheelVM.wheelModel.noticeContent)
                         
                     }
-                    //                .frame(minHeight: geo.size.height)
                     .frame(maxWidth: .infinity, minHeight: geo.size.height + geo.safeAreaInsets.bottom, alignment: .top)
                     
                 }
                 .background(Color(r:255,g: 249,b: 227) // 米黃色
                     .ignoresSafeArea())
             }
-            //        .ignoresSafeArea()
             if wheelVM.showAlert {
                 AlertView(isPresented: $wheelVM.showAlert, prizeItem: wheelVM.wheelModel.prizeItem)
             }
         }
-        // 🎯 中獎 Alert
-//        .alert(isPresented: $wheelVM.showAlert) {
-//            Alert(
-//                title: Text("恭喜中獎 🎉"),
-//                message: Text("你獲得：\(wheelVM.selectedPrize ?? "")"),
-//                dismissButton: .default(Text("確定"))
-//            )
-//        }
     }
 }
 
